@@ -6,15 +6,23 @@ import Button from './Button.jsx'
 import Modal from './Modal.jsx'
 import MusicToggle from './MusicToggle.jsx'
 
-// 모든 화면 위쪽 머리줄: 앱 이름 / 대원 정보·레벨·XP / 탐험 일지 저장 / 설정
+// 모든 화면 위쪽 머리줄: 처음 화면 · 앱 이름(탐험 지도) / 배경음악 · 대원 정보·레벨·XP / 탐험 일지 저장 / 설정
 export default function TopBar({ children }) {
   const { progress, saveJournal } = useProgress()
 
   return (
     <header className="flex h-12 shrink-0 items-center justify-between border-b border-stone-200 bg-white px-5">
-      <Link to="/map" className="flex items-center gap-2 text-lg font-bold text-emerald-800">
-        <span aria-hidden="true">🧭</span> 신일 데이터 탐험대
-      </Link>
+      <div className="flex items-center gap-3">
+        <Link
+          to="/"
+          className="rounded-lg px-2.5 py-1 text-sm font-semibold text-stone-600 ring-1 ring-stone-300 hover:bg-stone-100 focus-visible:outline-3 focus-visible:outline-emerald-500"
+        >
+          <span aria-hidden="true">🏠</span> 처음 화면
+        </Link>
+        <Link to="/map" className="flex items-center gap-2 text-lg font-bold text-emerald-800">
+          <span aria-hidden="true">🧭</span> 신일 데이터 탐험대
+        </Link>
+      </div>
       <div className="flex items-center gap-3">
         {children}
         <MusicToggle compact />
