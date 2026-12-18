@@ -29,6 +29,9 @@ export function createProgress(nickname, now = new Date()) {
     charts: [], // 미션 4에서 저장한 차트 설정
     model: null, // 미션 5 모델 설정
     conclusion: '', // 미션 6 결론
+    limitation: '', // 미션 6 한계·더 알아보고 싶은 점
+    reportSavedAt: null, // 보고서 PDF를 처음 저장한 시각 (미션 6 완료 조건)
+    completedAt: {}, // 미션별 완료 시각 { "6": "2026-..." } — 인증서 완료 일시
     answered: {}, // 확인 질문 기록 { "1-q1": "first" | "retry" | "revealed" } — 첫 시도 정답 XP 중복 방지
     staleNotes: [], // 미션 2 처리를 바꿔서 다시 확인해야 하는 해석 (PRD 3.4-3) 예: ["3", "4"]
     hintsUsed: 0,
@@ -101,7 +104,18 @@ export function setModel(p, model) {
   return { ...p, model }
 }
 
-export const isDone = (p, id) => p.missions[String(id)] === 'done'
+/** 미션 6: 결론·한계 저장. 결론을 처음 쓰면 해석 XP */
+export function setConclusion(p, { conclusion, limitation }) {
+  const first = !p.conclusion && conclusion
+  return { ...p, conclusion, limitation, xp: p.xp + (first ? settings.xp.note : 0) }
+}
+
+/** 미션 6: 보고서 PDF 저장 기록 (처음 시각만 남김) */
+export function markReportSaved(p, now = new Date()) {
+  return p.reportSavedAt ? p : { ...p, reportSavedAt: now.toISOString() }
+}
+
+export const isDone =(p, id) => p.missions[String(id)] === 'done'
 
 /** 미션 0은 늘 열려 있고, 그 뒤는 앞 미션을 완료해야 열린다 */
 export function isUnlocked(p, id) {
@@ -134,12 +148,13 @@ export function startMission(p, id) {
 }
 
 /** 미션 완료: 상태·배지·XP를 한 번만 준다 (다시 완료해도 XP 중복 없음) */
-export function completeMission(p, id) {
+export function completeMission(p, id, now = new Date()) {
   if (isDone(p, id)) return p
   const m = missions.find((x) => x.id === id)
   return {
     ...p,
     missions: { ...p.missions, [String(id)]: 'done' },
+    completedAt: { ...p.completedAt, [String(id)]: now.toISOString() },
     badges: p.badges.includes(m.badgeName) ? p.badges : [...p.badges, m.badgeName],
     xp: p.xp + settings.xp.missionComplete,
   }

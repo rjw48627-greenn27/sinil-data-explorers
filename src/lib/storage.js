@@ -47,7 +47,11 @@ export function clearSaved() {
 
 /** JSON 파일로 내려받기 (탐험 일지) */
 export function downloadJson(data, fileName) {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+  downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), fileName)
+}
+
+/** 파일 내려받기 (보고서 PDF, 인증서 PNG, 탐험 일지) */
+export function downloadBlob(blob, fileName) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url

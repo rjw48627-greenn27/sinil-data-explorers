@@ -47,6 +47,10 @@ npm test
 | `src/lib/stats.js` | 통계 카드, 그룹별 비교, 상관 순위 |
 | `src/lib/ml.js` | 학습/평가 분할(고정 시드), 선형회귀, MAE |
 | `src/lib/random.js` | 시드 고정 난수 |
+| `src/lib/charts.js` | 미션 4 차트 4종(막대·선·산점도·히스토그램)의 데이터 만들기 |
+| `src/lib/report.js` | 미션 1~5 기록을 모아 보고서 내용 만들기 (힌트 수는 넣지 않음) |
+| `src/lib/capture.js` | 화면을 PDF(보고서, A4 쪽마다 캡처)·PNG(인증서)로 저장. 라이브러리는 저장할 때만 불러옴 |
+| `src/lib/certificate.js` | 인증서 확인 코드 (참고용, 보안 인증 아님) |
 
 ## 화면 주소
 

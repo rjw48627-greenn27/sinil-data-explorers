@@ -22,15 +22,15 @@ export function useSay() {
  *   done: { concept: string, captain: string },
  * }} props
  */
-export default function MissionRunner({ id, steps, done: doneInfo }) {
+export default function MissionRunner({ id, steps, done: doneInfo, initialStep = 0 }) {
   const mission = missions.find((m) => m.id === id)
   const { progress, finishMission } = useProgress()
   const navigate = useNavigate()
   const completed = isDone(progress, id)
 
   const allSteps = [...steps, { title: '완료', helper: '', content: null, canNext: true }]
-  const [index, setIndex] = useState(0)
-  const [reached, setReached] = useState(completed ? allSteps.length - 1 : 0)
+  const [index, setIndex] = useState(initialStep)
+  const [reached, setReached] = useState(completed ? allSteps.length - 1 : initialStep)
   const [message, setMessage] = useState(null) // 도우미가 지금 하는 말 (없으면 단계 기본 말)
 
   const say = useCallback((text) => setMessage(text), [])
@@ -44,10 +44,11 @@ export default function MissionRunner({ id, steps, done: doneInfo }) {
     setMessage(null)
   }
 
-  const nextMission = id === LAST_MISSION ? '/report' : `/mission/${id + 1}`
+  const last = id === LAST_MISSION
+  const nextMission = last ? '/certificate' : `/mission/${id + 1}`
   const complete = () => {
     finishMission(id)
-    navigate('/map')
+    navigate(last ? '/certificate' : '/map') // 마지막 미션은 바로 완료 인증서로
   }
 
   return (
@@ -105,7 +106,7 @@ export default function MissionRunner({ id, steps, done: doneInfo }) {
         next={
           isLast ? (
             completed ? (
-              <Button to={nextMission}>{id === LAST_MISSION ? '보고서로 →' : '다음 미션 →'}</Button>
+              <Button to={nextMission}>{last ? '🏆 완료 인증서 →' : '다음 미션 →'}</Button>
             ) : (
               <Button onClick={complete}>🏅 미션 완료하기</Button>
             )
