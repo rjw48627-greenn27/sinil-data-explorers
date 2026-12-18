@@ -1,5 +1,6 @@
 // 미션 5 미래 망원경: 특성 고르기 → 선형회귀 학습(고정 시드) → MAE·가중치 → 새 값 예측해 보기
 import { useMemo, useState } from 'react'
+import AiceNote from '../components/AiceNote.jsx'
 import Button from '../components/Button.jsx'
 import NoteBox from '../components/NoteBox.jsx'
 import Quiz from '../components/Quiz.jsx'
@@ -36,6 +37,7 @@ export default function Mission5() {
                   </div>
                 </div>
               ))}
+              <AiceNote cards={content.aice.cards} />
             </div>
           ),
         },
@@ -49,9 +51,14 @@ export default function Mission5() {
         {
           title: s.quiz.title,
           helper: s.quiz.helper,
-          canNext: isAnswered(progress, '5-mae'),
+          canNext: isAnswered(progress, '5-mae') && isAnswered(progress, '5-aice'),
           blockedText: s.quiz.blocked,
-          content: <Quiz id="5-mae" {...content.quiz} />,
+          content: (
+            <div className="flex flex-col gap-4">
+              <Quiz id="5-mae" {...content.quiz} />
+              <Quiz id="5-aice" tag="AICE" {...content.aice.quiz} />
+            </div>
+          ),
         },
         {
           title: s.note.title,
@@ -129,6 +136,12 @@ function ModelResult({ r }) {
       <p className="rounded-lg bg-emerald-50 px-3 py-2 text-base text-emerald-900">
         처음 보는 평가용 데이터에서 예측이 실제 만족도와 <b>평균적으로 {r.mae}점</b> 차이가 나요.
       </p>
+      <div className="grid grid-cols-3 gap-2 text-center text-sm">
+        <Metric label="RMSE (작을수록 ↓)" value={r.rmse} title="차이를 제곱해 평균 낸 뒤 제곱근. 크게 틀린 예측에 더 엄격해요." />
+        <Metric label="R² 설명력 (1에 가까울수록 ↑)" value={r.r2} title="만족도의 오르내림 중 모델이 설명하는 비율이에요." />
+        <Metric label="학습용 오차 / 평가용 오차" value={`${r.trainMae} / ${r.mae}`} title="평가용 오차가 학습용보다 훨씬 크면 과대적합을 의심해요." />
+      </div>
+      <p className="text-sm text-stone-600">{fitComment(r)}</p>
       {r.droppedRows > 0 && <p className="text-sm text-amber-800">빈칸이 있는 {r.droppedRows}행은 빼고 학습했어요. (미션 2에서 결측치를 「유지」했기 때문이에요)</p>}
       <div>
         <p className="mb-1 text-sm font-semibold text-stone-700">단서별 가중치: 1점 오를 때 만족도가 바뀌는 정도</p>
@@ -156,6 +169,23 @@ function Box({ label, value, strong }) {
       <p className="text-xl font-bold text-stone-800">{value}</p>
     </div>
   )
+}
+
+function Metric({ label, value, title }) {
+  return (
+    <div className="rounded-lg bg-indigo-50/60 p-1.5 ring-1 ring-indigo-100" title={title}>
+      <p className="text-xs text-indigo-900">{label}</p>
+      <p className="text-base font-bold text-stone-800">{value}</p>
+    </div>
+  )
+}
+
+/** 학습용·평가용 오차를 비교해 과대적합 여부를 한 문장으로 */
+function fitComment(r) {
+  const gap = r.mae - r.trainMae
+  const share = Math.round(Math.max(r.r2, 0) * 100)
+  const fit = gap > 0.15 ? '⚠️ 평가용 오차가 학습용보다 꽤 커요. 학습 데이터만 외운 과대적합일 수 있어요.' : '✅ 학습용과 평가용 오차가 비슷해서, 처음 보는 데이터에도 비슷하게 잘 맞혀요.'
+  return `📘 설명력 R² ${r.r2}: 만족도가 오르내리는 이유의 약 ${share}%를 이 단서들로 설명해요. ${fit}`
 }
 
 // 새 값 넣어 예측하기 (놀이형 활동)

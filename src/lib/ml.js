@@ -1,4 +1,4 @@
-// 미션 5 머신러닝: 학습/평가 분할(고정 시드) → 다중 선형회귀 → MAE
+// 미션 5 머신러닝: 학습/평가 분할(고정 시드) → 다중 선형회귀 → 평가 지표(MAE·RMSE·R²)
 import MLR from 'ml-regression-multivariate-linear'
 import { createRandom, shuffle } from './random.js'
 
@@ -25,6 +25,21 @@ export function trainTestSplit(rows, { testRatio = 0.2, seed = DEFAULT_SEED } = 
 export function meanAbsoluteError(actual, predicted) {
   const sum = actual.reduce((s, y, i) => s + Math.abs(y - predicted[i]), 0)
   return sum / actual.length
+}
+
+/** 평균 제곱근 오차: 차이를 제곱해 평균 낸 뒤 제곱근 — 크게 틀린 예측을 더 무겁게 본다 */
+export function rootMeanSquaredError(actual, predicted) {
+  const sum = actual.reduce((s, y, i) => s + (y - predicted[i]) ** 2, 0)
+  return Math.sqrt(sum / actual.length)
+}
+
+/** 결정계수(R²): 실제 값의 오르내림 중 모델이 설명하는 비율. 1에 가까울수록 좋고, 평균으로만 찍는 것보다 못하면 0보다 작다 */
+export function rSquared(actual, predicted) {
+  const mean = actual.reduce((s, y) => s + y, 0) / actual.length
+  const total = actual.reduce((s, y) => s + (y - mean) ** 2, 0)
+  if (total === 0) return 0
+  const residual = actual.reduce((s, y, i) => s + (y - predicted[i]) ** 2, 0)
+  return 1 - residual / total
 }
 
 /**
@@ -57,6 +72,8 @@ export function trainRegression(rows, { target, features, seed = DEFAULT_SEED, t
     coefficients: Object.fromEntries(features.map((f, i) => [f, round(w[i], 3)])),
     intercept: round(w[features.length], 3),
     mae: round(meanAbsoluteError(testActual, testPred)),
+    rmse: round(rootMeanSquaredError(testActual, testPred)),
+    r2: round(rSquared(testActual, testPred)),
     trainMae: round(meanAbsoluteError(train.map((r) => r[target]), predictRows(train))),
     samples: test.slice(0, 5).map((r, i) => ({ actual: r[target], predicted: round(testPred[i], 1) })),
     /** 새 값 넣어 예측하기: predict({ '맛 점수': 4, ... }) */

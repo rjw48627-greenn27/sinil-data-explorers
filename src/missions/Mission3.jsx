@@ -1,5 +1,6 @@
 // 미션 3 지형 정찰: 통계 카드, 그룹별 비교, 상관 순위 (정리된 데이터 기준)
 import { useState } from 'react'
+import AiceNote from '../components/AiceNote.jsx'
 import NoteBox from '../components/NoteBox.jsx'
 import Quiz from '../components/Quiz.jsx'
 import content from '../content/missions/m3.json'
@@ -36,14 +37,17 @@ export default function Mission3() {
           title: s.guide.title,
           helper: s.guide.helper,
           content: (
-            <dl className="grid grid-cols-2 gap-3">
-              {content.terms.map((t) => (
-                <div key={t.name} className="rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200">
-                  <dt className="text-base font-bold text-stone-800">{t.name}</dt>
-                  <dd className="text-sm text-stone-600">{t.text}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="flex flex-col gap-3">
+              <dl className="grid grid-cols-2 gap-3">
+                {content.terms.map((t) => (
+                  <div key={t.name} className="rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200">
+                    <dt className="text-base font-bold text-stone-800">{t.name}</dt>
+                    <dd className="text-sm text-stone-600">{t.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <AiceNote cards={content.aice.cards} />
+            </div>
           ),
         },
         {
@@ -56,12 +60,13 @@ export default function Mission3() {
         {
           title: s.quiz.title,
           helper: s.quiz.helper,
-          canNext: isAnswered(progress, '3-top') && isAnswered(progress, '3-grade'),
+          canNext: isAnswered(progress, '3-top') && isAnswered(progress, '3-grade') && isAnswered(progress, '3-aice'),
           blockedText: s.quiz.blocked,
           content: (
             <div className="flex flex-col gap-4">
               <Quiz id="3-top" question={q.top.question} options={nums.filter((c) => c !== TARGET)} answer={top} hints={q.top.hints} explain={q.top.explain} />
               <Quiz id="3-grade" question={q.grade.question} options={q.grade.options} answer={gradeAnswer} hints={q.grade.hints} explain={q.grade.explain} />
+              <Quiz id="3-aice" tag="AICE" {...content.aice.quiz} />
             </div>
           ),
         },

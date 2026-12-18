@@ -1,5 +1,6 @@
 // 미션 1 지도 펼치기: 탐구 질문, 데이터 구조(행·열·자료형)
 import { useState } from 'react'
+import AiceNote from '../components/AiceNote.jsx'
 import DataTable from '../components/DataTable.jsx'
 import NoteBox from '../components/NoteBox.jsx'
 import Quiz from '../components/Quiz.jsx'
@@ -44,6 +45,7 @@ export default function Mission1() {
                 </label>
               ))}
               <p className="text-sm text-stone-500">이 질문은 마지막 보고서의 첫 장에 들어가요.</p>
+              <AiceNote cards={content.aice.cards} />
             </div>
           ),
         },
@@ -67,12 +69,13 @@ export default function Mission1() {
         {
           title: s.quiz.title,
           helper: s.quiz.helper,
-          canNext: isAnswered(progress, '1-rows') && isAnswered(progress, '1-grade'),
+          canNext: isAnswered(progress, '1-rows') && isAnswered(progress, '1-grade') && isAnswered(progress, '1-aice'),
           blockedText: s.quiz.blocked,
           content: (
             <div className="flex flex-col gap-4">
               <Quiz id="1-rows" question={q.rows.question} options={rowOptions} answer={String(n)} hints={[q.rows.hints[0], q.rows.hints[1]]} explain={q.rows.explain} />
               <Quiz id="1-grade" question={q.grade.question} options={q.grade.options} answer={q.grade.answer} hints={q.grade.hints} explain={q.grade.explain} />
+              <Quiz id="1-aice" tag="AICE" {...content.aice.quiz} />
             </div>
           ),
         },

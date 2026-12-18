@@ -1,5 +1,6 @@
 // 미션 2 덤불 정리: 결측치·이상치·중복 찾기 → 처리 방법 선택 + 이유 (PRD 3, 3.4)
 import { useMemo, useState } from 'react'
+import AiceNote from '../components/AiceNote.jsx'
 import Button from '../components/Button.jsx'
 import DataTable from '../components/DataTable.jsx'
 import Modal from '../components/Modal.jsx'
@@ -42,6 +43,9 @@ export default function Mission2() {
               <p className="col-span-3 rounded-xl bg-emerald-50 p-4 text-base text-stone-700">
                 이 데이터에서 문제 <b>{issues.length}가지</b>를 찾았어요. 다음 단계에서 하나씩 처리 방법을 정해요.
               </p>
+              <div className="col-span-3">
+                <AiceNote cards={content.aice.cards} />
+              </div>
             </div>
           ),
         },
@@ -55,9 +59,14 @@ export default function Mission2() {
         {
           title: s.quiz.title,
           helper: s.quiz.helper,
-          canNext: isAnswered(progress, '2-median'),
+          canNext: isAnswered(progress, '2-median') && isAnswered(progress, '2-aice'),
           blockedText: s.quiz.blocked,
-          content: <Quiz id="2-median" {...content.quiz} />,
+          content: (
+            <div className="flex flex-col gap-4">
+              <Quiz id="2-median" {...content.quiz} />
+              <Quiz id="2-aice" tag="AICE" {...content.aice.quiz} />
+            </div>
+          ),
         },
         {
           title: s.note.title,

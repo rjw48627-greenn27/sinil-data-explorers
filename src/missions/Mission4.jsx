@@ -1,5 +1,6 @@
 // 미션 4 지도 그리기: 차트 종류·축 고르기 → 저장 → 차트별 해석
 import { useState } from 'react'
+import AiceNote from '../components/AiceNote.jsx'
 import Button from '../components/Button.jsx'
 import ChartView from '../components/ChartView.jsx'
 import Quiz from '../components/Quiz.jsx'
@@ -38,6 +39,9 @@ export default function Mission4() {
                   </div>
                 </div>
               ))}
+              <div className="col-span-2">
+                <AiceNote title="📘 AICE 개념 노트: 시험에 자주 나오는 그래프" cards={content.aice.cards} columns={3} />
+              </div>
             </div>
           ),
         },
@@ -51,9 +55,14 @@ export default function Mission4() {
         {
           title: s.quiz.title,
           helper: s.quiz.helper,
-          canNext: isAnswered(progress, '4-line'),
+          canNext: isAnswered(progress, '4-line') && isAnswered(progress, '4-aice'),
           blockedText: s.quiz.blocked,
-          content: <Quiz id="4-line" {...content.quiz} />,
+          content: (
+            <div className="flex flex-col gap-4">
+              <Quiz id="4-line" {...content.quiz} />
+              <Quiz id="4-aice" tag="AICE" {...content.aice.quiz} />
+            </div>
+          ),
         },
         {
           title: s.note.title,

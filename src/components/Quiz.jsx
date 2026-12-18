@@ -6,7 +6,7 @@ import { useSay } from '../missions/MissionRunner.jsx'
 import { addHintUse, isAnswered, recordAnswer } from '../lib/progress.js'
 import { useProgress } from '../state/ProgressContext.jsx'
 
-export default function Quiz({ id, question, options, answer, hints = [], explain }) {
+export default function Quiz({ id, question, options, answer, hints = [], explain, tag }) {
   const { progress, update } = useProgress()
   const say = useSay()
   const [picked, setPicked] = useState(null)
@@ -42,7 +42,9 @@ export default function Quiz({ id, question, options, answer, hints = [], explai
   return (
     <fieldset className="rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200">
       <legend className="sr-only">확인 질문</legend>
-      <p className="mb-3 text-base font-semibold text-stone-800">❓ {question}</p>
+      <p className="mb-3 text-base font-semibold text-stone-800">
+        {tag && <span className="mr-2 rounded-full bg-indigo-100 px-2 py-0.5 text-sm font-bold text-indigo-800">{tag}</span>}❓ {question}
+      </p>
       <div className="grid grid-cols-2 gap-2">
         {options.map((opt) => {
           const isAnswer = opt === answer
