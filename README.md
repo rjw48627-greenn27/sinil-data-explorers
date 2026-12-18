@@ -25,6 +25,29 @@ npm run dev
 npm run build
 ```
 
+## 급식 데이터와 계산 엔진
+
+- 데이터: `src/content/datasets/lunch-2026.csv` (수업용 가상 데이터 204행), 설명 카드는 같은 폴더의 `lunch-2026.json`
+- 데이터를 다시 만들려면 `scripts/make-lunch-data.js`의 설정을 고친 뒤:
+
+```powershell
+npm run make-data
+```
+
+- 데이터를 바꾼 뒤에는 미션에 필요한 패턴(맛 점수 상관 1위, 국물류 온도 영향, 특식 최고, MAE 약 0.3~0.5점 등)이 그대로 나오는지 자동 테스트로 확인합니다:
+
+```powershell
+npm test
+```
+
+| 파일 | 하는 일 |
+|---|---|
+| `src/lib/dataset.js` | 앱에 포함된 CSV를 읽어 행으로 바꿈 |
+| `src/lib/preprocess.js` | 결측치·이상치·중복 찾기, 학생의 처리 선택을 원본에 다시 적용 |
+| `src/lib/stats.js` | 통계 카드, 그룹별 비교, 상관 순위 |
+| `src/lib/ml.js` | 학습/평가 분할(고정 시드), 선형회귀, MAE |
+| `src/lib/random.js` | 시드 고정 난수 |
+
 ## 화면 주소
 
 | 주소 | 화면 |

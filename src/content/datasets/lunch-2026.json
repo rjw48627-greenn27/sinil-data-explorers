@@ -1,0 +1,20 @@
+{
+  "id": "lunch-2026",
+  "file": "lunch-2026.csv",
+  "title": "급식 만족도 설문",
+  "card": {
+    "source": "수업용 가상 데이터 (실제 학생 응답이 아니에요)",
+    "method": "급식일 20일(2026년 3월 2일~27일) 동안 하루 10명씩 점심 직후 설문에 답했다고 가정했어요.",
+    "caution": "설문을 옮겨 적는 과정에서 빈칸, 있을 수 없는 점수, 두 번 제출된 응답이 섞여 들어갔어요. 분석 전에 꼭 확인해 보세요."
+  },
+  "columns": [
+    { "name": "응답일시", "type": "datetime", "description": "설문에 답한 날짜와 시각" },
+    { "name": "요일", "type": "category", "description": "응답한 날의 요일 (월~금)" },
+    { "name": "학년", "type": "category", "description": "응답한 학생의 학년 (1, 2, 3)" },
+    { "name": "메뉴 종류", "type": "category", "description": "그날 급식의 대표 메뉴 종류" },
+    { "name": "맛 점수", "type": "number", "min": 1, "max": 5, "description": "맛에 대한 점수 (1~5점)" },
+    { "name": "양 점수", "type": "number", "min": 1, "max": 5, "description": "양에 대한 점수 (1~5점)" },
+    { "name": "온도 점수", "type": "number", "min": 1, "max": 5, "description": "음식 온도에 대한 점수 (1~5점)" },
+    { "name": "만족도", "type": "number", "min": 1, "max": 5, "description": "급식 전체에 대한 만족도 (1~5점)" }
+  ]
+}
