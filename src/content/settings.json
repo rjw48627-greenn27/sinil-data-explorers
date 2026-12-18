@@ -1,0 +1,14 @@
+{
+  "saveReminderMinutes": 40,
+  "xp": {
+    "missionComplete": 100,
+    "firstTryCorrect": 10,
+    "note": 20
+  },
+  "levels": [
+    { "name": "신입 대원", "minXp": 0 },
+    { "name": "정찰 대원", "minXp": 250 },
+    { "name": "분석 대원", "minXp": 500 }
+  ],
+  "finalLevel": "탐험 대장"
+}

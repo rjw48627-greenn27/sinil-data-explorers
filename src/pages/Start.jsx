@@ -1,15 +1,41 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import Button from '../components/Button.jsx'
+import JournalLoadButton from '../components/JournalLoadButton.jsx'
+import Modal from '../components/Modal.jsx'
+import { currentMission, levelOf } from '../lib/progress.js'
+import { useProgress } from '../state/ProgressContext.jsx'
 
 // 시작 화면(히어로) — 배경: public/hero-school.webp (Google Flow로 생성, 1600×900)
-// 이미지 가운데 위쪽 하늘이 비어 있어 제목·버튼을 그 자리에 둔다.
-// 이어하기/새 탐험, 탐험 일지 불러오기는 3단계에서 연결
+// 공용 PC 대응 (PRD 5.2): 이 PC에 남은 진도가 있으면 「이어하기 / 새 탐험 시작」을 고르게 한다.
 export default function Start() {
+  const { progress, startNew, loadJournal, saveJournal, clearAll } = useProgress()
+  const navigate = useNavigate()
+  const [mode, setMode] = useState(progress ? 'resume' : 'new') // 'resume' | 'new'
+  const [confirmNew, setConfirmNew] = useState(false)
+  const [nickname, setNickname] = useState('')
+
+  const begin = (e) => {
+    e.preventDefault()
+    startNew(nickname)
+    navigate('/mission/0')
+  }
+  const onLoaded = (p) => {
+    loadJournal(p)
+    navigate('/map')
+  }
+  const resetAndNew = (saveFirst) => {
+    if (saveFirst) saveJournal()
+    clearAll()
+    setConfirmNew(false)
+    setMode('new')
+  }
+
   return (
     <main className="relative flex min-h-dvh flex-col items-center overflow-hidden bg-amber-50 bg-[url(/hero-school.webp)] bg-cover bg-bottom px-8">
-      {/* 위쪽을 살짝 밝게 해 글씨가 잘 읽히도록 */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/60 via-white/10 to-transparent" aria-hidden="true" />
 
-      <div className="relative mt-[10vh] flex flex-col items-center gap-7 text-center">
+      <div className="relative mt-[8vh] flex flex-col items-center gap-6 text-center">
         <div>
           <p className="text-lg font-semibold tracking-wide text-emerald-700">데이터 분석 6단계 미션</p>
           <h1 className="mt-2 text-5xl font-extrabold text-emerald-900 drop-shadow-[0_2px_6px_rgba(255,255,255,0.9)]">
@@ -18,19 +44,88 @@ export default function Start() {
           <p className="mt-3 text-lg text-stone-700">코딩 없이 클릭만으로, 데이터 속 숨은 이야기를 찾아 떠나요.</p>
         </div>
 
-        <div className="flex gap-3">
-          <Button to="/map" className="px-7 py-3 text-lg shadow-lg">
-            탐험 시작
-          </Button>
-          <Button variant="secondary" disabled className="py-3 shadow-lg">
-            📂 탐험 일지 불러오기 (준비 중)
-          </Button>
-        </div>
+        {mode === 'resume' && progress ? (
+          <ResumeCard progress={progress} onResume={() => navigate('/map')} onNew={() => setConfirmNew(true)} onLoaded={onLoaded} />
+        ) : (
+          <form onSubmit={begin} className="flex flex-col items-center gap-3">
+            <label className="flex items-center gap-2 rounded-xl bg-white/90 px-4 py-2 shadow-sm ring-1 ring-stone-200">
+              <span className="text-base text-stone-600">별명</span>
+              <input
+                value={nickname}
+                onChange={(e) => setNickname(e.target.value)}
+                maxLength={12}
+                placeholder="비워 두면 자동으로 지어 줘요"
+                className="w-64 bg-transparent text-base outline-none placeholder:text-stone-400"
+              />
+            </label>
+            <p className="text-sm text-stone-500">별명은 화면에만 보여요. 실명이나 학번은 적지 마세요.</p>
+            <div className="flex items-start gap-3">
+              <Button type="submit" className="px-7 py-3 text-lg shadow-lg">
+                탐험 시작
+              </Button>
+              <JournalLoadButton onLoaded={onLoaded} className="py-3 shadow-lg" />
+            </div>
+          </form>
+        )}
       </div>
 
       <p className="relative mt-auto mb-6 max-w-xl rounded-full bg-white/85 px-5 py-2 text-center text-sm text-stone-600 shadow-sm">
         진도는 이 PC의 브라우저에만 저장돼요. 수업이 끝나기 전에 꼭 「탐험 일지 저장」을 눌러 주세요.
       </p>
+
+      {confirmNew && (
+        <Modal
+          icon="⚠️"
+          title="새 탐험을 시작할까요?"
+          onClose={() => setConfirmNew(false)}
+          actions={
+            <>
+              <Button onClick={() => resetAndNew(true)}>💾 일지 저장 후 새로 시작</Button>
+              <Button variant="secondary" onClick={() => resetAndNew(false)}>
+                저장 없이 새로 시작
+              </Button>
+              <Button variant="secondary" onClick={() => setConfirmNew(false)}>
+                취소
+              </Button>
+            </>
+          }
+        >
+          이전 탐험 기록(「{progress?.nickname}」 대원)이 이 PC에서 지워져요. 먼저 탐험 일지로 저장할까요?
+        </Modal>
+      )}
     </main>
+  )
+}
+
+function ResumeCard({ progress, onResume, onNew, onLoaded }) {
+  const saved = new Date(progress.savedAt).toLocaleString('ko-KR', {
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  const m = currentMission(progress)
+
+  return (
+    <section className="flex w-[440px] flex-col gap-4 rounded-2xl bg-white/95 p-5 text-left shadow-lg ring-1 ring-stone-200" aria-label="이 PC에 남은 탐험 기록">
+      <div>
+        <p className="text-sm text-stone-500">이 PC에 남아 있는 탐험 기록</p>
+        <p className="mt-1 text-xl font-bold text-stone-800">「{progress.nickname}」 대원의 탐험</p>
+        <p className="mt-1 text-base text-stone-600">
+          {levelOf(progress)} · {progress.xp}XP · 미션 {m.id} 「{m.name}」 진행 중
+        </p>
+        <p className="text-sm text-stone-500">마지막 저장: {saved}</p>
+      </div>
+      <div className="flex gap-2">
+        <Button onClick={onResume} className="flex-1">
+          이어하기
+        </Button>
+        <Button variant="secondary" onClick={onNew} className="flex-1">
+          새 탐험 시작
+        </Button>
+      </div>
+      <p className="text-sm text-stone-500">내 탐험이 아니라면 「새 탐험 시작」을, 다른 PC에서 하던 탐험이면 일지를 불러오세요.</p>
+      <JournalLoadButton onLoaded={onLoaded} />
+    </section>
   )
 }

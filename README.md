@@ -62,7 +62,15 @@ npm test
 
 ## 문구 고치기
 
-미션 이름·주제·배지는 `src/content/missions/list.json`에 있습니다. 따옴표(`"`)와 쉼표(`,`)를 지우지 않도록 조심하고, 고친 뒤에는 `npm run build`가 오류 없이 끝나는지 확인하세요.
+미션 이름·주제·배지는 `src/content/missions/list.json`에 있습니다.
+
+수업 운영 설정은 `src/content/settings.json`에서 바꿉니다.
+
+| 값 | 뜻 |
+|---|---|
+| `saveReminderMinutes` | 앱을 연 뒤 몇 분 지나면 "탐험 일지를 저장하세요" 알림을 띄울지 (기본 40) |
+| `xp` | 미션 완료·첫 시도 정답·해석 기록 때 주는 XP |
+| `levels` | 레벨 이름과 필요한 XP (미션 6을 완료하면 `finalLevel`) | 따옴표(`"`)와 쉼표(`,`)를 지우지 않도록 조심하고, 고친 뒤에는 `npm run build`가 오류 없이 끝나는지 확인하세요.
 
 ## 배포 (Vercel)
 

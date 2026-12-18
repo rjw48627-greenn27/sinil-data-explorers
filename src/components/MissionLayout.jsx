@@ -1,6 +1,8 @@
 import TopBar from './TopBar.jsx'
 import Button from './Button.jsx'
 import missions from '../content/missions/list.json'
+import { isDone, isUnlocked } from '../lib/progress.js'
+import { useProgress } from '../state/ProgressContext.jsx'
 
 // 미션 실습 화면의 기본 틀 (PRD 6.1: 1366×650 안에서 스크롤 없이 주요 조작이 보이도록)
 //  ┌ 머리줄 ───────────────────────────────────────────┐
@@ -38,10 +40,11 @@ export default function MissionLayout({ missionId, guide, helper, children, prev
 }
 
 function MissionPath({ current }) {
+  const { progress } = useProgress()
   return (
     <ol className="flex h-11 shrink-0 items-center gap-1 border-b border-stone-200 bg-emerald-50 px-5" aria-label="탐험 경로">
       {missions.map((m, i) => {
-        const state = m.id < current ? 'done' : m.id === current ? 'now' : 'locked'
+        const state = m.id === current ? 'now' : isDone(progress, m.id) ? 'done' : isUnlocked(progress, m.id) ? 'open' : 'locked'
         return (
           <li key={m.id} className="flex items-center gap-1">
             <span
@@ -52,7 +55,9 @@ function MissionPath({ current }) {
                   ? 'bg-emerald-600 font-bold text-white'
                   : state === 'done'
                     ? 'bg-white text-emerald-800 ring-1 ring-emerald-300'
-                    : 'text-stone-400')
+                    : state === 'open'
+                      ? 'bg-white text-stone-700 ring-1 ring-stone-300'
+                      : 'text-stone-400')
               }
             >
               {state === 'done' ? '✓ ' : state === 'locked' ? '🔒 ' : ''}
