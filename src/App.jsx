@@ -1,7 +1,6 @@
 import { Suspense, lazy, useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import SaveReminder from './components/SaveReminder.jsx'
-import UnsupportedDevice from './components/UnsupportedDevice.jsx'
 import { startMusic } from './lib/bgm.js'
 import { LAST_MISSION, isDone, isUnlocked } from './lib/progress.js'
 import { ProgressProvider, useProgress } from './state/ProgressContext.jsx'
@@ -56,8 +55,7 @@ export default function App() {
   usePrefetchAll()
   useEffect(() => startMusic(), []) // 배경음악 (자동 재생이 막히면 첫 클릭에 시작)
   return (
-    <UnsupportedDevice>
-      <ProgressProvider>
+    <ProgressProvider>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Start />} />
@@ -69,7 +67,6 @@ export default function App() {
           </Routes>
         </Suspense>
         <SaveReminder />
-      </ProgressProvider>
-    </UnsupportedDevice>
+    </ProgressProvider>
   )
 }

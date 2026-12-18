@@ -14,7 +14,7 @@ export default function Mission0() {
           title: s.map.title,
           helper: s.map.helper,
           content: (
-            <ol className="grid grid-cols-3 gap-3">
+            <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {content.stages.map((st, i) => (
                 <li key={st.name} className="flex flex-col gap-1 rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200">
                   <span className="text-3xl" aria-hidden="true">
@@ -32,7 +32,7 @@ export default function Mission0() {
           title: s.crew.title,
           helper: s.crew.helper,
           content: (
-            <div className="grid h-full grid-cols-2 gap-4">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:h-full md:grid-cols-2">
               {content.crew.map((c) => (
                 <div key={c.name} className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-emerald-50 p-6 text-center">
                   <Character who={c.who} size={150} decorative />

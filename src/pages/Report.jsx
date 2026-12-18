@@ -56,7 +56,7 @@ export default function Report() {
   return (
     <div className="flex min-h-dvh flex-col bg-stone-200">
       <TopBar />
-      <div className="sticky top-0 z-30 flex items-center gap-3 border-b border-stone-300 bg-white/95 px-5 py-2 backdrop-blur">
+      <div className="sticky top-0 z-30 flex flex-wrap items-center gap-2 border-b border-stone-300 bg-white/95 px-5 py-2 backdrop-blur">
         <Button to="/mission/6" variant="secondary" className="px-3 py-1.5 text-sm">
           ← 미션 6으로
         </Button>
@@ -89,7 +89,7 @@ export default function Report() {
         </Button>
       </div>
 
-      <main ref={pagesRef} className="flex flex-col items-center gap-6 py-6">
+      <main ref={pagesRef} className="flex flex-col items-start gap-6 overflow-x-auto px-3 py-6 md:items-center md:px-0">
         <Page n={1} total={total} nickname={report.nickname}>
           <Cover report={report} student={student} setStudent={setStudent} capturing={capturing} idRef={idRef} missing={state.kind === 'missing'} />
         </Page>

@@ -3,13 +3,15 @@ import { useNavigate } from 'react-router'
 import Button from '../components/Button.jsx'
 import Character from '../components/Character.jsx'
 import GuideGreeting from '../components/GuideGreeting.jsx'
+import HeroSlideshow from '../components/HeroSlideshow.jsx'
+import Snowfall from '../components/Snowfall.jsx'
 import JournalLoadButton from '../components/JournalLoadButton.jsx'
 import Modal from '../components/Modal.jsx'
 import MusicToggle from '../components/MusicToggle.jsx'
 import { currentMission, levelOf } from '../lib/progress.js'
 import { useProgress } from '../state/ProgressContext.jsx'
 
-// 시작 화면(히어로) — 배경: public/hero-school.webp (Google Flow로 생성, 1600×900)
+// 시작 화면(히어로) — 배경: 겨울 그림 슬라이드쇼(public/hero/, HeroSlideshow.jsx) + 눈 내리는 효과(Snowfall.jsx)
 // 공용 PC 대응 (PRD 5.2): 이 PC에 남은 진도가 있으면 「이어하기 / 새 탐험 시작」을 고르게 한다.
 export default function Start() {
   const { progress, startNew, loadJournal, saveJournal, clearAll } = useProgress()
@@ -35,18 +37,20 @@ export default function Start() {
   }
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center overflow-hidden bg-amber-50 bg-[url(/hero-school.webp)] bg-cover bg-bottom px-8">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/60 via-white/10 to-transparent" aria-hidden="true" />
+    <main className="relative flex min-h-dvh flex-col items-center overflow-hidden bg-sky-100 px-4 md:px-8">
+      <HeroSlideshow />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-sky-50/75 via-white/15 to-sky-900/10" aria-hidden="true" />
+      <Snowfall className="absolute inset-0" />
 
       <MusicToggle className="absolute top-4 right-6" />
 
       <div className="relative mt-[8vh] flex flex-col items-center gap-6 text-center">
         <div>
-          <p className="text-lg font-semibold tracking-wide text-emerald-700">데이터 분석 6단계 미션</p>
-          <h1 className="mt-2 text-5xl font-extrabold text-emerald-900 drop-shadow-[0_2px_6px_rgba(255,255,255,0.9)]">
+          <p className="text-lg font-semibold tracking-wide text-sky-800">❄️ 데이터 분석 6단계 미션 ❄️</p>
+          <h1 className="mt-2 text-4xl font-extrabold md:text-5xl text-sky-950 drop-shadow-[0_2px_8px_rgba(255,255,255,0.95)]">
             신일 데이터 탐험대
           </h1>
-          <p className="mt-3 text-lg text-stone-700">코딩 없이 클릭만으로, 데이터 속 숨은 이야기를 찾아 떠나요.</p>
+          <p className="mt-3 inline-block rounded-full bg-white/70 px-4 py-1 text-lg text-stone-700 backdrop-blur-sm">코딩 없이 클릭만으로, 데이터 속 숨은 이야기를 찾아 떠나요.</p>
         </div>
 
         <div className="flex items-center gap-3 rounded-2xl bg-white/90 py-2 pr-5 pl-2 text-left shadow-sm ring-1 ring-stone-200">
@@ -68,7 +72,7 @@ export default function Start() {
                 onChange={(e) => setNickname(e.target.value)}
                 maxLength={12}
                 placeholder="비워 두면 자동으로 지어 줘요"
-                className="w-64 bg-transparent text-base outline-none placeholder:text-stone-400"
+                className="w-48 bg-transparent sm:w-64 text-base outline-none placeholder:text-stone-400"
               />
             </label>
             <p className="text-sm text-stone-500">별명은 화면에만 보여요. 실명이나 학번은 적지 마세요.</p>
@@ -122,7 +126,7 @@ function ResumeCard({ progress, onResume, onNew, onLoaded }) {
   const m = currentMission(progress)
 
   return (
-    <section className="flex w-[440px] flex-col gap-4 rounded-2xl bg-white/95 p-5 text-left shadow-lg ring-1 ring-stone-200" aria-label="이 PC에 남은 탐험 기록">
+    <section className="flex w-full max-w-[440px] flex-col gap-4 rounded-2xl bg-white/95 p-5 text-left shadow-lg ring-1 ring-stone-200" aria-label="이 PC에 남은 탐험 기록">
       <div>
         <p className="text-sm text-stone-500">이 PC에 남아 있는 탐험 기록</p>
         <p className="mt-1 text-xl font-bold text-stone-800">「{progress.nickname}」 대원의 탐험</p>

@@ -26,7 +26,7 @@ export default function ExplorerMap() {
           </p>
         )}
 
-        <ol className="grid grid-cols-4 gap-4">
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 md:gap-4">
           {missions.map((m) => (
             <li key={m.id}>
               <MissionCard mission={m} done={isDone(progress, m.id)} unlocked={isUnlocked(progress, m.id)} current={m.id === now.id && !isDone(progress, m.id)} />

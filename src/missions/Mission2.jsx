@@ -30,7 +30,7 @@ export default function Mission2() {
           title: s.guide.title,
           helper: s.guide.helper,
           content: (
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {content.types.map((t) => (
                 <div key={t.issue} className="flex flex-col gap-2 rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200">
                   <span className="text-3xl" aria-hidden="true">
@@ -40,10 +40,10 @@ export default function Mission2() {
                   <span className="text-base text-stone-600">{t.text}</span>
                 </div>
               ))}
-              <p className="col-span-3 rounded-xl bg-emerald-50 p-4 text-base text-stone-700">
+              <p className="rounded-xl sm:col-span-3 bg-emerald-50 p-4 text-base text-stone-700">
                 이 데이터에서 문제 <b>{issues.length}가지</b>를 찾았어요. 다음 단계에서 하나씩 처리 방법을 정해요.
               </p>
-              <div className="col-span-3">
+              <div className="sm:col-span-3">
                 <AiceNote cards={content.aice.cards} />
               </div>
             </div>
@@ -111,7 +111,7 @@ function IssueResolver({ issues, rows, meta }) {
   }
 
   return (
-    <div className="grid h-full grid-cols-[220px_minmax(0,1fr)] gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:h-full md:grid-cols-[220px_minmax(0,1fr)]">
       <ul className="flex flex-col gap-1.5" aria-label="찾은 문제 목록">
         {issues.map((it, i) => (
           <li key={issueLabel(it)}>

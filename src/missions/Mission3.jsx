@@ -38,7 +38,7 @@ export default function Mission3() {
           helper: s.guide.helper,
           content: (
             <div className="flex flex-col gap-3">
-              <dl className="grid grid-cols-2 gap-3">
+              <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {content.terms.map((t) => (
                   <div key={t.name} className="rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200">
                     <dt className="text-base font-bold text-stone-800">{t.name}</dt>
@@ -144,7 +144,7 @@ function StatCards({ rows, meta }) {
   return (
     <div className="flex flex-col gap-3">
       <Select label="열 고르기" value={col} options={numericColumns(meta)} onChange={change} />
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         {items.map(([k, v]) => (
           <div key={k} className="rounded-xl bg-emerald-50 p-3 text-center">
             <p className="text-sm text-stone-500">{k}</p>

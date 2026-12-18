@@ -27,7 +27,7 @@ export default function Mission4() {
           title: s.guide.title,
           helper: s.guide.helper,
           content: (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {Object.values(CHART_TYPES).map((t) => (
                 <div key={t.label} className="flex items-start gap-3 rounded-xl bg-stone-50 p-4 ring-1 ring-stone-200">
                   <span className="text-3xl" aria-hidden="true">
@@ -39,7 +39,7 @@ export default function Mission4() {
                   </div>
                 </div>
               ))}
-              <div className="col-span-2">
+              <div className="sm:col-span-2">
                 <AiceNote title="📘 AICE 개념 노트: 시험에 자주 나오는 그래프" cards={content.aice.cards} columns={3} />
               </div>
             </div>
@@ -98,7 +98,7 @@ function ChartBuilder() {
   }
 
   return (
-    <div className="grid h-full grid-cols-[200px_minmax(0,1fr)] gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:h-full md:grid-cols-[200px_minmax(0,1fr)]">
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-1.5" role="radiogroup" aria-label="차트 종류">
           {Object.entries(CHART_TYPES).map(([key, t]) => (
@@ -166,7 +166,7 @@ function ChartNote({ chart, rows, onSave, onRemove }) {
   const stale = progress.staleNotes.includes('4')
   const dirty = text.trim() !== (chart.note ?? '')
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl bg-stone-50 p-3 ring-1 ring-stone-200">
       <ChartView rows={rows} spec={chart} height={150} />
       <div className="flex flex-col gap-2">
         <textarea

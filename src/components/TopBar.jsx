@@ -11,26 +11,30 @@ export default function TopBar({ children }) {
   const { progress, saveJournal } = useProgress()
 
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between border-b border-stone-200 bg-white px-5">
-      <div className="flex items-center gap-3">
+    <header className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-stone-200 bg-white px-3 md:px-5">
+      <div className="flex min-w-0 items-center gap-2 md:gap-3">
         <Link
           to="/"
-          className="rounded-lg px-2.5 py-1 text-sm font-semibold text-stone-600 ring-1 ring-stone-300 hover:bg-stone-100 focus-visible:outline-3 focus-visible:outline-emerald-500"
+          aria-label="처음 화면"
+          className="shrink-0 rounded-lg px-2 py-1 text-sm font-semibold text-stone-600 ring-1 ring-stone-300 hover:bg-stone-100 focus-visible:outline-3 focus-visible:outline-emerald-500 md:px-2.5"
         >
-          <span aria-hidden="true">🏠</span> 처음 화면
+          <span aria-hidden="true">🏠</span>
+          <span className="hidden md:inline"> 처음 화면</span>
         </Link>
-        <Link to="/map" className="flex items-center gap-2 text-lg font-bold text-emerald-800">
-          <span aria-hidden="true">🧭</span> 신일 데이터 탐험대
+        <Link to="/map" aria-label="신일 데이터 탐험대 (탐험 지도)" className="flex min-w-0 items-center gap-2 text-lg font-bold text-emerald-800">
+          <span aria-hidden="true">🧭</span>
+          <span className="hidden truncate sm:inline">신일 데이터 탐험대</span>
+          <span className="truncate text-base sm:hidden">탐험 지도</span>
         </Link>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-1.5 md:gap-3">
         {children}
         <MusicToggle compact />
         {progress && (
           <>
             <LevelBadge progress={progress} />
-            <Button variant="secondary" className="px-3 py-1 text-sm" onClick={saveJournal}>
-              💾 탐험 일지 저장
+            <Button variant="secondary" className="px-2 py-1 text-sm md:px-3" onClick={saveJournal} aria-label="탐험 일지 저장">
+              💾<span className="hidden md:inline"> 탐험 일지 저장</span>
             </Button>
             <SettingsMenu />
           </>
@@ -44,10 +48,10 @@ function LevelBadge({ progress }) {
   const { ratio, to } = levelProgress(progress)
   return (
     <div className="flex items-center gap-2 text-sm text-stone-600">
-      <span className="font-semibold text-stone-800">{progress.nickname}</span>
-      <span className="rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800">{levelOf(progress)}</span>
+      <span className="hidden font-semibold text-stone-800 lg:inline">{progress.nickname}</span>
+      <span className="hidden rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-800 sm:inline">{levelOf(progress)}</span>
       <span
-        className="h-2 w-24 overflow-hidden rounded-full bg-stone-200"
+        className="hidden h-2 w-24 overflow-hidden md:block rounded-full bg-stone-200"
         role="progressbar"
         aria-label="다음 레벨까지"
         aria-valuemin={0}
@@ -56,7 +60,7 @@ function LevelBadge({ progress }) {
       >
         <span className="block h-full rounded-full bg-emerald-500" style={{ width: `${Math.round(ratio * 100)}%` }} />
       </span>
-      <span>
+      <span className="whitespace-nowrap">
         {progress.xp}
         {to ? ` / ${to}` : ''}XP
       </span>

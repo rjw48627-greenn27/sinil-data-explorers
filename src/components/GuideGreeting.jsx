@@ -125,7 +125,7 @@ export default function GuideGreeting({ className = '' }) {
 
   return (
     <div className={`flex items-end gap-3 ${className}`}>
-      <div className="relative w-[290px] rounded-2xl rounded-br-sm bg-white/95 px-4 py-3 text-left shadow-lg ring-1 ring-stone-200">
+      <div className="relative min-w-0 flex-1 rounded-2xl sm:w-[290px] sm:flex-none rounded-br-sm bg-white/95 px-4 py-3 text-left shadow-lg ring-1 ring-stone-200">
         <p className="text-sm font-semibold text-amber-700">미션 도우미</p>
         {/* 전체 문장 자리를 미리 잡아 두고 그 위에 타이핑 — 글자가 늘어도 상자 크기가 흔들리지 않게 */}
         <p className="mt-1 grid text-base leading-relaxed text-stone-700">

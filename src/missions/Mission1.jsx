@@ -59,7 +59,7 @@ export default function Mission1() {
               <div className="max-h-48">
                 <DataTable rows={rows} columns={meta.columns.map((c) => c.name)} maxRows={6} caption="급식 만족도 데이터 미리보기" />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
                 <DataCard meta={meta} />
                 <ColumnTypeGame answers={typeAnswers} setAnswers={setTypeAnswers} />
               </div>

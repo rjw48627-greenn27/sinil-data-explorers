@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useState } from 'react'
 import { useNavigate } from 'react-router'
 import Character from '../components/Character.jsx'
-import MissionLayout, { Button, HelperBubble } from '../components/MissionLayout.jsx'
+import MissionLayout, { Button, HelperBubble, useScrollCurrentIntoView } from '../components/MissionLayout.jsx'
 import missions from '../content/missions/list.json'
 import { LAST_MISSION, isDone } from '../lib/progress.js'
 import { useProgress } from '../state/ProgressContext.jsx'
@@ -38,6 +38,7 @@ export default function MissionRunner({ id, steps, done: doneInfo, initialStep =
   const step = allSteps[index]
   const isLast = index === allSteps.length - 1
   const canNext = step.canNext !== false
+  const stepListRef = useScrollCurrentIntoView(index)
 
   const go = (i) => {
     setIndex(i)
@@ -59,14 +60,14 @@ export default function MissionRunner({ id, steps, done: doneInfo, initialStep =
         guide={
           <>
             <p className="text-sm text-stone-500">미션 {id}</p>
-            <h1 className="mb-4 text-xl font-bold text-stone-800">
+            <h1 className="mb-2 text-xl font-bold text-stone-800 md:mb-4">
               {mission.badge} {mission.name}
             </h1>
-            <ol className="flex flex-col gap-1">
+            <ol ref={stepListRef} className="relative flex gap-1 overflow-x-auto md:flex-col">
               {allSteps.map((s, i) => {
                 const open = i <= reached
                 return (
-                  <li key={s.title}>
+                  <li key={s.title} className="shrink-0 whitespace-nowrap md:shrink md:whitespace-normal">
                     <button
                       type="button"
                       disabled={!open}
@@ -88,7 +89,7 @@ export default function MissionRunner({ id, steps, done: doneInfo, initialStep =
               })}
             </ol>
             {completed && (
-              <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">✓ 완료한 미션이에요. 단계를 눌러 다시 볼 수 있어요.</p>
+              <p className="mt-4 hidden rounded-lg bg-emerald-50 md:block px-3 py-2 text-sm text-emerald-800">✓ 완료한 미션이에요. 단계를 눌러 다시 볼 수 있어요.</p>
             )}
           </>
         }
@@ -113,7 +114,7 @@ export default function MissionRunner({ id, steps, done: doneInfo, initialStep =
             )
           ) : (
             <div className="flex items-center gap-3">
-              {!canNext && step.blockedText && <span className="text-sm text-stone-500">{step.blockedText}</span>}
+              {!canNext && step.blockedText && <span className="text-right text-sm leading-tight text-stone-500">{step.blockedText}</span>}
               <Button disabled={!canNext} onClick={() => go(index + 1)}>
                 다음 →
               </Button>

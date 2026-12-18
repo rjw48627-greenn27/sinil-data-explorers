@@ -10,7 +10,7 @@ const LABEL = { missing: '빈칸', outlier: '이상치', duplicate: '중복' }
 export default function DataTable({ rows, columns, highlight, maxRows = 50, caption }) {
   const shown = rows.slice(0, maxRows)
   return (
-    <div className="overflow-auto rounded-lg ring-1 ring-stone-200">
+    <div className="relative overflow-auto rounded-lg ring-1 ring-stone-200">
       <table className="w-full border-collapse text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead className="sticky top-0 bg-stone-100 text-stone-600">

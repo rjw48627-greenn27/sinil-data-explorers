@@ -12,7 +12,6 @@ html {
 }
 
 body {
-  min-width: 1024px;
   @apply bg-stone-50 font-sans text-stone-800;
 }
 
@@ -20,6 +19,25 @@ body {
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
   outline: 3px solid var(--color-emerald-500);
   outline-offset: 2px;
+}
+
+/* 시작 화면 슬라이드: 보이는 동안 천천히 확대하며 옆으로 흐른다 (켄 번스 효과) */
+.hero-slide {
+  transform-origin: 50% 100%;
+}
+.hero-slide.hero-moving.hero-pan-right {
+  animation: hero-pan-right 9s ease-out forwards;
+}
+.hero-slide.hero-moving.hero-pan-left {
+  animation: hero-pan-left 9s ease-out forwards;
+}
+@keyframes hero-pan-right {
+  from { transform: scale(1.02) translateX(-1.5%); }
+  to { transform: scale(1.12) translateX(1.5%); }
+}
+@keyframes hero-pan-left {
+  from { transform: scale(1.02) translateX(1.5%); }
+  to { transform: scale(1.12) translateX(-1.5%); }
 }
 
 /* 움직임을 줄이도록 설정한 학생에게는 배지 튕김 등 애니메이션을 끈다 */

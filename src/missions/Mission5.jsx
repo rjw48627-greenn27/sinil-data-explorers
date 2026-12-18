@@ -99,7 +99,7 @@ function ModelLab() {
   }
 
   return (
-    <div className="grid h-full grid-cols-[220px_minmax(0,1fr)] gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:h-full md:grid-cols-[220px_minmax(0,1fr)]">
       <div className="flex flex-col gap-3">
         <div className="rounded-xl bg-amber-50 p-3">
           <p className="text-sm text-stone-500">🎯 예측할 값(목표)</p>
@@ -136,7 +136,7 @@ function ModelResult({ r }) {
       <p className="rounded-lg bg-emerald-50 px-3 py-2 text-base text-emerald-900">
         처음 보는 평가용 데이터에서 예측이 실제 만족도와 <b>평균적으로 {r.mae}점</b> 차이가 나요.
       </p>
-      <div className="grid grid-cols-3 gap-2 text-center text-sm">
+      <div className="grid grid-cols-1 gap-2 text-center text-sm sm:grid-cols-3">
         <Metric label="RMSE (작을수록 ↓)" value={r.rmse} title="차이를 제곱해 평균 낸 뒤 제곱근. 크게 틀린 예측에 더 엄격해요." />
         <Metric label="R² 설명력 (1에 가까울수록 ↑)" value={r.r2} title="만족도의 오르내림 중 모델이 설명하는 비율이에요." />
         <Metric label="학습용 오차 / 평가용 오차" value={`${r.trainMae} / ${r.mae}`} title="평가용 오차가 학습용보다 훨씬 크면 과대적합을 의심해요." />

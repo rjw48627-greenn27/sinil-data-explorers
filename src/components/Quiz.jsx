@@ -45,7 +45,7 @@ export default function Quiz({ id, question, options, answer, hints = [], explai
       <p className="mb-3 text-base font-semibold text-stone-800">
         {tag && <span className="mr-2 rounded-full bg-indigo-100 px-2 py-0.5 text-sm font-bold text-indigo-800">{tag}</span>}❓ {question}
       </p>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {options.map((opt) => {
           const isAnswer = opt === answer
           const showCorrect = finished && isAnswer
