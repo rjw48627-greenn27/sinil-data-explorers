@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import Button from '../components/Button.jsx'
 import Character from '../components/Character.jsx'
+import GuideGreeting from '../components/GuideGreeting.jsx'
 import JournalLoadButton from '../components/JournalLoadButton.jsx'
 import Modal from '../components/Modal.jsx'
 import { currentMission, levelOf } from '../lib/progress.js'
@@ -77,6 +78,8 @@ export default function Start() {
           </form>
         )}
       </div>
+
+      <GuideGreeting className="relative mt-6 xl:absolute xl:right-6 xl:bottom-20 xl:mt-0" />
 
       <p className="relative mt-auto mb-6 max-w-xl rounded-full bg-white/85 px-5 py-2 text-center text-sm text-stone-600 shadow-sm">
         진도는 이 PC의 브라우저에만 저장돼요. 수업이 끝나기 전에 꼭 「탐험 일지 저장」을 눌러 주세요.
