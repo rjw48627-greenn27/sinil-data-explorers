@@ -15,3 +15,20 @@ body {
   min-width: 1024px;
   @apply bg-stone-50 font-sans text-stone-800;
 }
+
+/* 키보드로 다니는 학생도 지금 어디에 있는지 보이도록 (PRD 8: 접근성) */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-emerald-500);
+  outline-offset: 2px;
+}
+
+/* 움직임을 줄이도록 설정한 학생에게는 배지 튕김 등 애니메이션을 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

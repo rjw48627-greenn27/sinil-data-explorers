@@ -2,6 +2,7 @@
 // 힌트 사용 수는 보고서가 아닌 인증서에만 보인다 (PRD 3.2).
 import { useRef, useState } from 'react'
 import Button from '../components/Button.jsx'
+import Character from '../components/Character.jsx'
 import TopBar from '../components/TopBar.jsx'
 import missions from '../content/missions/list.json'
 import { saveElementAsPng } from '../lib/capture.js'
@@ -88,7 +89,9 @@ export default function Certificate() {
               </div>
               <div className="text-right">
                 <p className="text-sm text-stone-500">대전신일여자고등학교</p>
-                <p className="text-base font-semibold">🏌️ 탐험 대장 신일카이사르</p>
+                <p className="flex items-center justify-end gap-2 text-base font-semibold">
+                  <Character who="captain" size={40} decorative /> 탐험 대장 신일카이사르
+                </p>
               </div>
             </div>
           </div>

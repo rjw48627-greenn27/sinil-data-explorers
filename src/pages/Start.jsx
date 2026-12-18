@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import Button from '../components/Button.jsx'
+import Character from '../components/Character.jsx'
 import JournalLoadButton from '../components/JournalLoadButton.jsx'
 import Modal from '../components/Modal.jsx'
 import { currentMission, levelOf } from '../lib/progress.js'
@@ -42,6 +43,14 @@ export default function Start() {
             신일 데이터 탐험대
           </h1>
           <p className="mt-3 text-lg text-stone-700">코딩 없이 클릭만으로, 데이터 속 숨은 이야기를 찾아 떠나요.</p>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-2xl bg-white/90 py-2 pr-5 pl-2 text-left shadow-sm ring-1 ring-stone-200">
+          <Character who="captain" size={56} />
+          <p className="text-base text-stone-700">
+            <span className="block text-sm font-semibold text-sky-800">탐험 대장 신일카이사르</span>
+            {mode === 'resume' && progress ? `다시 왔군요, ${progress.nickname} 대원! 이어서 떠나 볼까요?` : '어서 와요, 대원! 급식 데이터 속 비밀을 함께 찾아봐요.'}
+          </p>
         </div>
 
         {mode === 'resume' && progress ? (

@@ -53,12 +53,14 @@ export default function Mission1() {
           canNext: typesDone || isDone(progress, 1),
           blockedText: s.practice.blocked,
           content: (
-            <div className="flex flex-col gap-4">
-              <DataCard meta={meta} />
+            <div className="flex flex-col gap-3">
               <div className="max-h-48">
                 <DataTable rows={rows} columns={meta.columns.map((c) => c.name)} maxRows={6} caption="급식 만족도 데이터 미리보기" />
               </div>
-              <ColumnTypeGame answers={typeAnswers} setAnswers={setTypeAnswers} />
+              <div className="grid grid-cols-2 gap-3">
+                <DataCard meta={meta} />
+                <ColumnTypeGame answers={typeAnswers} setAnswers={setTypeAnswers} />
+              </div>
             </div>
           ),
         },
@@ -109,8 +111,8 @@ function ColumnTypeGame({ answers, setAnswers }) {
         {items.map((it) => {
           const a = answers[it.column]
           return (
-            <div key={it.column} className="flex items-center gap-3">
-              <span className="w-24 font-semibold text-stone-700">{it.column}</span>
+            <div key={it.column} className="flex items-center gap-2">
+              <span className="w-20 shrink-0 text-sm font-semibold text-stone-700">{it.column}</span>
               {options.map((opt) => (
                 <button
                   key={opt}
@@ -124,7 +126,7 @@ function ColumnTypeGame({ answers, setAnswers }) {
                   {opt}
                 </button>
               ))}
-              {a === it.answer && <span className="text-sm text-emerald-700">✓</span>}
+              {a && <span className={`text-sm ${a === it.answer ? 'text-emerald-700' : 'text-rose-700'}`}>{a === it.answer ? '✓' : '✗'}</span>}
             </div>
           )
         })}

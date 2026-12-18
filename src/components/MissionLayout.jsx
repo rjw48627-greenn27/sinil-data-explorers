@@ -1,5 +1,6 @@
 import TopBar from './TopBar.jsx'
 import Button from './Button.jsx'
+import Character from './Character.jsx'
 import missions from '../content/missions/list.json'
 import { isDone, isUnlocked } from '../lib/progress.js'
 import { useProgress } from '../state/ProgressContext.jsx'
@@ -74,13 +75,11 @@ function MissionPath({ current }) {
 export function HelperBubble({ children }) {
   return (
     <div className="flex flex-col items-end gap-2">
-      <div className="relative rounded-2xl bg-amber-100 p-4 text-base leading-relaxed text-stone-800 shadow-sm">
+      <div role="status" aria-live="polite" className="relative rounded-2xl bg-amber-100 p-4 text-base leading-relaxed text-stone-800 shadow-sm">
         {children}
         <span className="absolute -bottom-2 right-10 h-4 w-4 rotate-45 bg-amber-100" aria-hidden="true" />
       </div>
-      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-200 text-4xl" aria-label="미션 도우미">
-        🧭
-      </div>
+      <Character who="guide" size={88} />
     </div>
   )
 }

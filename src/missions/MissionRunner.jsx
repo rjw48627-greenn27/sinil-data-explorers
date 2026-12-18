@@ -2,6 +2,7 @@
 // 각 미션은 steps 배열만 넘기면 된다. 마지막 '완료' 단계는 이 틀이 그린다.
 import { createContext, useCallback, useContext, useState } from 'react'
 import { useNavigate } from 'react-router'
+import Character from '../components/Character.jsx'
 import MissionLayout, { Button, HelperBubble } from '../components/MissionLayout.jsx'
 import missions from '../content/missions/list.json'
 import { LAST_MISSION, isDone } from '../lib/progress.js'
@@ -137,9 +138,7 @@ function DoneCard({ mission, info, completed }) {
         「{mission.badgeName}」 배지{completed ? '를 받았어요' : '가 기다리고 있어요'}!
       </p>
       <div className="flex max-w-xl items-start gap-3 rounded-2xl bg-emerald-50 p-4 text-left">
-        <span className="text-3xl" aria-hidden="true">
-          🏌️
-        </span>
+        <Character who="captain" size={64} decorative />
         <div>
           <p className="text-sm font-semibold text-emerald-800">탐험 대장 신일카이사르</p>
           <p className="text-base text-stone-700">{info.captain}</p>

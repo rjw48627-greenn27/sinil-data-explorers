@@ -1,5 +1,6 @@
 import { useProgress } from '../state/ProgressContext.jsx'
 import Button from './Button.jsx'
+import Character from './Character.jsx'
 import Modal from './Modal.jsx'
 
 const MESSAGES = {
@@ -15,9 +16,9 @@ const MESSAGES = {
   },
 }
 
-// 저장 알림 (PRD 5.4): 접속 N분 경과 / 미션 완료 때
+// 저장 알림 (PRD 5.4): 접속 N분 경과 / 미션 완료 때. 레벨이 올랐으면 탐험 대장이 함께 축하한다 (PRD 3.2)
 export default function SaveReminder() {
-  const { progress, reminder, saveJournal, dismissReminder } = useProgress()
+  const { progress, reminder, levelUp, saveJournal, dismissReminder } = useProgress()
   if (!reminder || !progress) return null
   const m = MESSAGES[reminder]
 
@@ -35,6 +36,15 @@ export default function SaveReminder() {
         </>
       }
     >
+      {levelUp && reminder === 'mission' && (
+        <span className="mb-3 flex items-center gap-3 rounded-xl bg-emerald-50 p-3 text-left">
+          <Character who="captain" size={56} decorative />
+          <span>
+            <span className="block text-lg font-bold text-emerald-800">⬆️ 레벨 업! 「{levelUp}」</span>
+            <span className="block text-sm text-stone-600">탐험 대장: 정말 잘하고 있어요, {progress.nickname} 대원!</span>
+          </span>
+        </span>
+      )}
       {m.body}
     </Modal>
   )

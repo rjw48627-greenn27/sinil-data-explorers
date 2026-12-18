@@ -3,7 +3,7 @@
 // - 미션 완료 때와 접속 N분 뒤에 저장 알림을 띄울 수 있도록 reminder 상태를 둔다 (PRD 5.4)
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import settings from '../content/settings.json'
-import { completeMission, createProgress, journalFileName } from '../lib/progress.js'
+import { completeMission, createProgress, journalFileName, levelOf } from '../lib/progress.js'
 import { clearSaved, downloadJson, loadSaved, saveProgress, storageAvailable } from '../lib/storage.js'
 
 const ProgressContext = createContext(null)
@@ -14,6 +14,9 @@ export function ProgressProvider({ children }) {
   // 저장 알림: null | 'time'(접속 N분 경과) | 'mission'(미션 완료)
   const [reminder, setReminder] = useState(null)
   const [lastJournalAt, setLastJournalAt] = useState(null)
+  // 레벨 업 축하 (PRD 3.2): 미션을 완료할 때, 마지막으로 축하한 레벨보다 올랐으면 저장 알림 창에서 함께 축하한다
+  const [celebrated, setCelebrated] = useState(() => (progress ? levelOf(progress) : null))
+  const [levelUp, setLevelUp] = useState(null)
 
   useEffect(() => {
     if (progress) saveProgress(progress)
@@ -38,13 +41,28 @@ export function ProgressProvider({ children }) {
       reminder,
       lastJournalAt,
       update,
-      startNew: (nickname) => setProgress(createProgress(nickname)),
-      loadJournal: (p) => setProgress({ ...p, savedAt: new Date().toISOString() }),
+      levelUp,
+      startNew: (nickname) => {
+        const p = createProgress(nickname)
+        setProgress(p)
+        setCelebrated(levelOf(p))
+      },
+      loadJournal: (p) => {
+        setProgress({ ...p, savedAt: new Date().toISOString() })
+        setCelebrated(levelOf(p))
+      },
       clearAll: () => {
         clearSaved()
         setProgress(null)
       },
       finishMission: (id) => {
+        if (progress) {
+          const next = levelOf(completeMission(progress, id))
+          if (next !== celebrated) {
+            setLevelUp(next)
+            setCelebrated(next)
+          }
+        }
         update(completeMission, id)
         setReminder('mission')
       },
@@ -53,10 +71,14 @@ export function ProgressProvider({ children }) {
         downloadJson(progress, journalFileName(progress))
         setLastJournalAt(new Date())
         setReminder(null)
+        setLevelUp(null)
       },
-      dismissReminder: () => setReminder(null),
+      dismissReminder: () => {
+        setReminder(null)
+        setLevelUp(null)
+      },
     }),
-    [progress, storageOk, reminder, lastJournalAt, update],
+    [progress, storageOk, reminder, lastJournalAt, update, levelUp, celebrated],
   )
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
