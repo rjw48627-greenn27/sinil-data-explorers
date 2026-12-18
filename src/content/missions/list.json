@@ -1,0 +1,9 @@
+[
+  { "id": 0, "name": "베이스캠프", "topic": "앱 사용법, 분석 6단계 지도", "badge": "🎒", "badgeName": "입단" },
+  { "id": 1, "name": "지도 펼치기", "topic": "탐구 질문, 데이터 구조", "badge": "🗺️", "badgeName": "탐험가" },
+  { "id": 2, "name": "덤불 정리", "topic": "전처리: 결측치·이상치·중복", "badge": "🧹", "badgeName": "정리왕" },
+  { "id": 3, "name": "지형 정찰", "topic": "탐색: 통계·분포·상관관계", "badge": "🔍", "badgeName": "정찰병" },
+  { "id": 4, "name": "지도 그리기", "topic": "시각화: 알맞은 차트 고르기", "badge": "📊", "badgeName": "지도 제작자" },
+  { "id": 5, "name": "미래 망원경", "topic": "머신러닝: 선형회귀로 예측하기", "badge": "🔭", "badgeName": "예언자" },
+  { "id": 6, "name": "탐험 보고서", "topic": "분석 결과 정리·전달", "badge": "🏆", "badgeName": "탐험 대장" }
+]
