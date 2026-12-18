@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react'
 import TopBar from './TopBar.jsx'
+import { setVoiceOn, speak, stopSpeaking, useSpeaking, useVoiceOn } from '../lib/speech.js'
 import Button from './Button.jsx'
 import Character from './Character.jsx'
 import missions from '../content/missions/list.json'
@@ -72,14 +74,55 @@ function MissionPath({ current }) {
   )
 }
 
+// 도우미 말풍선: 말이 바뀔 때마다(단계 이동·힌트·채점) 목소리로 읽어 준다
 export function HelperBubble({ children }) {
+  const ref = useRef(null)
+  const voiceOn = useVoiceOn()
+  const speaking = useSpeaking()
+  const lastRef = useRef('')
+
+  // 말풍선에 실제로 보이는 글을 읽는다 (글이 바뀌었을 때만)
+  useEffect(() => {
+    const t = ref.current?.innerText.trim() ?? ''
+    if (!t || t === lastRef.current) return
+    lastRef.current = t
+    speak(t)
+  })
+  // 화면을 떠나면 멈춤
+  useEffect(
+    () => () => {
+      lastRef.current = ''
+      stopSpeaking()
+    },
+    [],
+  )
+
+  const toggle = () => {
+    if (speaking) {
+      setVoiceOn(false)
+    } else {
+      if (!voiceOn) setVoiceOn(true)
+      speak(ref.current?.innerText ?? '', { force: true })
+    }
+  }
+
   return (
     <div className="flex flex-col items-end gap-2">
       <div role="status" aria-live="polite" className="relative rounded-2xl bg-amber-100 p-4 text-base leading-relaxed text-stone-800 shadow-sm">
-        {children}
+        <div ref={ref}>{children}</div>
         <span className="absolute -bottom-2 right-10 h-4 w-4 rotate-45 bg-amber-100" aria-hidden="true" />
       </div>
-      <Character who="guide" size={88} />
+      <div className="flex items-end gap-2">
+        <button
+          type="button"
+          data-voice-toggle
+          onClick={toggle}
+          className="mb-1 rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-200"
+        >
+          {speaking ? '🔇 목소리 끄기' : '🔊 다시 듣기'}
+        </button>
+        <Character who="guide" size={88} />
+      </div>
     </div>
   )
 }

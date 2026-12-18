@@ -1,27 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Character from './Character.jsx'
 import { duckMusic } from '../lib/bgm.js'
+import { isVoiceOn, setVoiceOn } from '../lib/speech.js'
 import { greetingDuration, greetingText, visibleCount } from '../lib/voiceover.js'
 
 const TEXT = greetingText()
 const DURATION = greetingDuration()
-const PREF_KEY = 'sinil-voice-off' // 소리 끄기 선택만 기억 (개인 정보 아님)
-
-const readVoiceOff = () => {
-  try {
-    return localStorage.getItem(PREF_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-const writeVoiceOff = (off) => {
-  try {
-    if (off) localStorage.setItem(PREF_KEY, '1')
-    else localStorage.removeItem(PREF_KEY)
-  } catch {
-    /* 저장 못 해도 이번 화면에서는 그대로 동작 */
-  }
-}
+// 「목소리 끄기」 선택은 미션 화면 도우미 목소리와 함께 쓴다 (lib/speech.js)
+const readVoiceOff = () => !isVoiceOn()
+const writeVoiceOff = (off) => setVoiceOn(!off)
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 // 시작 화면에서 미션 도우미가 목소리로 인사하고, 말에 맞춰 말풍선 글자가 타이핑된다.
