@@ -6,7 +6,12 @@ import {
   createProgress,
   currentMission,
   defaultNickname,
+  isAnswered,
   isUnlocked,
+  preprocessChangeAffectsLater,
+  removeChart,
+  saveChart,
+  setPreprocessChoice,
   journalFileName,
   levelOf,
   parseJournal,
@@ -91,6 +96,56 @@ describe('XP·배지·레벨 (PRD 3.1)', () => {
     expect(levelOf({ ...p, xp: 250 })).toBe('정찰 대원')
     expect(levelOf({ ...p, xp: 520 })).toBe('분석 대원')
     expect(levelOf(doneUpTo(6))).toBe('탐험 대장')
+  })
+})
+
+describe('미션 기록과 미션 간 의존성 (PRD 3.4)', () => {
+  const choice = (action) => ({ issue: 'missing', column: '양 점수', action, reason: '이유' })
+
+  test('처리 선택 저장: 같은 문제는 덮어쓴다', () => {
+    let p = setPreprocessChoice(createProgress('민지'), choice('mean'))
+    p = setPreprocessChoice(p, choice('median'))
+    expect(p.preprocess).toEqual([choice('median')])
+  })
+
+  test('미션 3 이후를 하기 전에는 처리를 바꿔도 표시 없음', () => {
+    let p = setPreprocessChoice(doneUpTo(1), choice('mean'))
+    expect(preprocessChangeAffectsLater(p, choice('median'))).toBe(false)
+    p = setPreprocessChoice(p, choice('median'))
+    expect(p.staleNotes).toEqual([])
+  })
+
+  test('미션 3 해석을 쓴 뒤 처리 방법을 바꾸면 확인 창 + 다시 확인 표시, 해석은 유지', () => {
+    let p = setPreprocessChoice(doneUpTo(2), choice('mean'))
+    p = saveNote(p, 3, '맛이 중요')
+    expect(preprocessChangeAffectsLater(p, choice('mean'))).toBe(false) // 같은 방법
+    expect(preprocessChangeAffectsLater(p, { ...choice('mean'), reason: '고친 이유' })).toBe(false) // 이유만 바꿈
+    expect(preprocessChangeAffectsLater(p, choice('drop'))).toBe(true)
+    p = setPreprocessChoice(p, choice('drop'))
+    expect(p.staleNotes).toEqual(['3'])
+    expect(p.notes['3']).toBe('맛이 중요')
+    p = saveNote(p, 3, '다시 확인함')
+    expect(p.staleNotes).toEqual([])
+  })
+
+  test('차트 저장: 같은 설정은 갱신, 첫 해석만 XP, 미션 4 해석 목록 유지', () => {
+    let p = createProgress('민지')
+    p = saveChart(p, { type: 'bar', x: '메뉴 종류', y: '만족도', note: '특식이 높다' })
+    expect(p.xp).toBe(20)
+    p = saveChart(p, { type: 'bar', x: '메뉴 종류', y: '만족도', note: '특식이 가장 높다' })
+    p = saveChart(p, { type: 'line', x: '날짜', y: '만족도', note: '3주차에 오른다' })
+    expect(p.charts).toHaveLength(2)
+    expect(p.notes['4']).toEqual(['특식이 가장 높다', '3주차에 오른다'])
+    expect(p.xp).toBe(20)
+    p = removeChart(p, 0)
+    expect(p.notes['4']).toEqual(['3주차에 오른다'])
+  })
+
+  test('확인 질문 완료 여부', () => {
+    let p = recordAnswer(createProgress('민지'), 'q', 'wrong')
+    expect(isAnswered(p, 'q')).toBe(false)
+    p = recordAnswer(p, 'q', 'correct')
+    expect(isAnswered(p, 'q')).toBe(true)
   })
 })
 

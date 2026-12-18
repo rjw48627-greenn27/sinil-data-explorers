@@ -65,7 +65,14 @@ export function detectIssues(rows, meta) {
   return issues
 }
 
-const sameTarget = (a, b) => a.issue === b.issue && (a.column ?? null) === (b.column ?? null)
+/** 화면·보고서에 쓰는 문제 이름 */
+export function issueLabel(issue) {
+  if (issue.issue === 'duplicate') return `중복 행 ${issue.rows.length}개`
+  if (issue.issue === 'outlier') return `이상치: ${issue.column} (${issue.values.join(', ')})`
+  return `결측치: ${issue.column} ${issue.rows.length}칸`
+}
+
+const sameTarget =(a, b) => a.issue === b.issue && (a.column ?? null) === (b.column ?? null)
 
 /** 문제 하나에 대해 학생이 고른 처리 선택을 찾는다 (없으면 undefined) */
 export function findChoice(choices, issue) {

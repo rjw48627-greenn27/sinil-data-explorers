@@ -30,8 +30,75 @@ export function createProgress(nickname, now = new Date()) {
     model: null, // 미션 5 모델 설정
     conclusion: '', // 미션 6 결론
     answered: {}, // 확인 질문 기록 { "1-q1": "first" | "retry" | "revealed" } — 첫 시도 정답 XP 중복 방지
+    staleNotes: [], // 미션 2 처리를 바꿔서 다시 확인해야 하는 해석 (PRD 3.4-3) 예: ["3", "4"]
     hintsUsed: 0,
   }
+}
+
+// ── 미션별 기록 ───────────────────────────────────────────────
+
+/** 확인 질문을 끝냈는지 (맞혔거나 힌트로 정답을 봄) */
+export function isAnswered(p, questionId) {
+  return ['first', 'retry', 'revealed'].includes(p.answered[questionId])
+}
+
+export function setQuestion(p, question) {
+  return { ...p, question }
+}
+
+const AFFECTED_BY_PREPROCESS = ['3', '4', '5']
+
+/** 미션 2 처리 선택을 바꾸면 그 뒤 미션 결과가 달라지는지 (확인 창을 띄울지) */
+export function preprocessChangeAffectsLater(p, choice) {
+  const prev = p.preprocess.find((c) => c.issue === choice.issue && (c.column ?? null) === (choice.column ?? null))
+  if (!prev || prev.action === choice.action) return false
+  return AFFECTED_BY_PREPROCESS.some((id) => p.missions[id] || hasNote(p, id))
+}
+
+function hasNote(p, id) {
+  const n = p.notes[id]
+  return Array.isArray(n) ? n.length > 0 : Boolean(n)
+}
+
+/**
+ * 미션 2 처리 선택 하나를 저장한다. 처리 방법(action)이 바뀌면 미션 3~5의 해석에
+ * "데이터가 바뀌었어요" 표시를 붙인다 (해석 문장은 지우지 않는다).
+ */
+export function setPreprocessChoice(p, choice) {
+  const same = (c) => c.issue === choice.issue && (c.column ?? null) === (choice.column ?? null)
+  const prev = p.preprocess.find(same)
+  const preprocess = prev ? p.preprocess.map((c) => (same(c) ? { ...c, ...choice } : c)) : [...p.preprocess, choice]
+  const actionChanged = prev && prev.action !== choice.action
+  const stale = actionChanged ? AFFECTED_BY_PREPROCESS.filter((id) => hasNote(p, id) || p.missions[id] === 'done') : []
+  return { ...p, preprocess, staleNotes: [...new Set([...p.staleNotes, ...stale])] }
+}
+
+/** 해석을 다시 확인했다고 표시 */
+export function clearStale(p, missionId) {
+  return { ...p, staleNotes: p.staleNotes.filter((id) => id !== String(missionId)) }
+}
+
+/** 미션 4: 차트 저장 (같은 설정은 해석만 갱신). 차트 해석을 처음 쓰면 해석 XP */
+export function saveChart(p, chart) {
+  const same = (c) => c.type === chart.type && c.x === chart.x && c.y === chart.y
+  const charts = p.charts.some(same) ? p.charts.map((c) => (same(c) ? chart : c)) : [...p.charts, chart]
+  const firstNote = !hasNote(p, '4') && chart.note
+  return {
+    ...clearStale(p, '4'),
+    charts,
+    notes: { ...p.notes, 4: charts.map((c) => c.note).filter(Boolean) },
+    xp: p.xp + (firstNote ? settings.xp.note : 0),
+  }
+}
+
+export function removeChart(p, index) {
+  const charts = p.charts.filter((_, i) => i !== index)
+  return { ...p, charts, notes: { ...p.notes, 4: charts.map((c) => c.note).filter(Boolean) } }
+}
+
+/** 미션 5: 모델 설정 저장 (결과는 저장하지 않고 열 때마다 다시 계산, PRD 3.4) */
+export function setModel(p, model) {
+  return { ...p, model }
 }
 
 export const isDone = (p, id) => p.missions[String(id)] === 'done'
@@ -102,7 +169,7 @@ export function saveNote(p, missionId, text) {
   const key = String(missionId)
   const hadNote = Boolean(p.notes[key])
   return {
-    ...p,
+    ...clearStale(p, key),
     notes: { ...p.notes, [key]: text },
     xp: p.xp + (!hadNote && text ? settings.xp.note : 0),
   }
