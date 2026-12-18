@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Character from './Character.jsx'
+import { duckMusic } from '../lib/bgm.js'
 import { greetingDuration, greetingText, visibleCount } from '../lib/voiceover.js'
 
 const TEXT = greetingText()
@@ -100,6 +101,12 @@ export default function GuideGreeting({ className = '' }) {
       audioRef.current = null
     }
   }, [run])
+
+  // 도우미가 말하는 동안 배경음악을 작게
+  useEffect(() => {
+    duckMusic(playing)
+    return () => duckMusic(false)
+  }, [playing])
 
   // 자동 재생이 막혔으면, 화면을 처음 누를 때 목소리와 함께 다시
   useEffect(() => {

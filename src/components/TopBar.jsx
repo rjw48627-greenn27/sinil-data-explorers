@@ -4,6 +4,7 @@ import { levelOf, levelProgress } from '../lib/progress.js'
 import { useProgress } from '../state/ProgressContext.jsx'
 import Button from './Button.jsx'
 import Modal from './Modal.jsx'
+import MusicToggle from './MusicToggle.jsx'
 
 // 모든 화면 위쪽 머리줄: 앱 이름 / 대원 정보·레벨·XP / 탐험 일지 저장 / 설정
 export default function TopBar({ children }) {
@@ -16,6 +17,7 @@ export default function TopBar({ children }) {
       </Link>
       <div className="flex items-center gap-3">
         {children}
+        <MusicToggle compact />
         {progress && (
           <>
             <LevelBadge progress={progress} />

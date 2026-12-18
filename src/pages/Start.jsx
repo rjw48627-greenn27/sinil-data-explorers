@@ -5,6 +5,7 @@ import Character from '../components/Character.jsx'
 import GuideGreeting from '../components/GuideGreeting.jsx'
 import JournalLoadButton from '../components/JournalLoadButton.jsx'
 import Modal from '../components/Modal.jsx'
+import MusicToggle from '../components/MusicToggle.jsx'
 import { currentMission, levelOf } from '../lib/progress.js'
 import { useProgress } from '../state/ProgressContext.jsx'
 
@@ -36,6 +37,8 @@ export default function Start() {
   return (
     <main className="relative flex min-h-dvh flex-col items-center overflow-hidden bg-amber-50 bg-[url(/hero-school.webp)] bg-cover bg-bottom px-8">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/60 via-white/10 to-transparent" aria-hidden="true" />
+
+      <MusicToggle className="absolute top-4 right-6" />
 
       <div className="relative mt-[8vh] flex flex-col items-center gap-6 text-center">
         <div>
